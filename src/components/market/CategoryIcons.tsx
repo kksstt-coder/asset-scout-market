@@ -1,4 +1,4 @@
-import goldBars from "@/assets/gold-bars.png.asset.json";
+import goldBars from "@/assets/gold-bars.png";
 import type { Category } from "@/lib/market-data";
 
 import { InstrumentIcon } from "./InstrumentIcon";
@@ -39,7 +39,7 @@ export function CategoryIcon({ category }: { category: Category }) {
     case "forex":
       return <ForexBars />;
     case "metals":
-      return <img src={goldBars.url} alt="" className="size-40 object-contain" draggable={false} />;
+      return <img src={goldBars} alt="" className="size-40 object-contain" draggable={false} />;
     case "indices":
       return <IndexChart />;
     case "crypto":

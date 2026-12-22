@@ -2,15 +2,17 @@ import { Link } from "@tanstack/react-router";
 import { BarChart3, ChevronDown, ChevronRight, ChevronUp, ChevronsUpDown, Search, X } from "lucide-react";
 import type { CSSProperties } from "react";
 
-import background from "@/assets/market-background.png.asset.json";
+import background from "@/assets/market-background.png";
 import {
   CATEGORIES,
   INSTRUMENTS,
   MARKET_OVERVIEW,
+  applyQuotes,
   formatChange,
   selectInstruments,
   type Category,
-  type Instrument,
+  type QuotedInstrument,
+  type QuoteMap,
   type SortDirection,
 } from "@/lib/market-data";
 import { cn } from "@/lib/utils";
@@ -35,8 +37,8 @@ function nextSort(sort: SortDirection | undefined): SortDirection | undefined {
   return sort === "desc" ? "asc" : undefined;
 }
 
-function ChangeBadge({ change }: { change: number }) {
-  const up = change >= 0;
+function ChangeBadge({ change }: { change: number | null }) {
+  const up = change === null || change >= 0;
   return (
     <span
       className={cn(
@@ -44,15 +46,17 @@ function ChangeBadge({ change }: { change: number }) {
         up ? "badge-up" : "badge-down",
       )}
     >
-      <svg viewBox="0 0 16 14" className={cn("h-14 w-16 fill-current", !up && "rotate-180")} aria-hidden="true">
-        <path d="M8 0 16 14H0Z" />
-      </svg>
+      {change !== null && (
+        <svg viewBox="0 0 16 14" className={cn("h-14 w-16 fill-current", !up && "rotate-180")} aria-hidden="true">
+          <path d="M8 0 16 14H0Z" />
+        </svg>
+      )}
       {formatChange(change)}
     </span>
   );
 }
 
-function InstrumentRow({ item }: { item: Instrument }) {
+function InstrumentRow({ item }: { item: QuotedInstrument }) {
   return (
     <li className="glass-panel flex min-h-100 items-center rad-30 py-12 pr-14 pl-22">
       <InstrumentIcon kind={item.icon} className={item.icon === "gold" || item.icon === "silver" || item.icon === "eth" ? "size-74 -mx-2" : "size-70"} />
@@ -78,14 +82,16 @@ export function MarketScreen({
   category,
   query,
   sort,
+  quotes,
   onQueryChange,
 }: {
   category: Category;
   query: string;
   sort: SortDirection | undefined;
+  quotes: QuoteMap;
   onQueryChange: (value: string) => void;
 }) {
-  const rows = selectInstruments(INSTRUMENTS, { category, query, sort });
+  const rows = selectInstruments(applyQuotes(INSTRUMENTS, quotes), { category, query, sort });
   const SortIcon = sort === "desc" ? ChevronDown : sort === "asc" ? ChevronUp : ChevronsUpDown;
 
   return (
@@ -95,13 +101,13 @@ export function MarketScreen({
           {/* The artwork is pinned to the top and to the bottom, so its globe and waves keep their shape on any screen height. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <img
-              src={background.url}
+              src={background}
               alt=""
               fetchPriority="high"
               className="absolute inset-x-0 top-0 w-full [mask-image:linear-gradient(to_bottom,black_38%,transparent_52%)]"
             />
             <img
-              src={background.url}
+              src={background}
               alt=""
               className="absolute inset-x-0 bottom-0 w-full [mask-image:linear-gradient(to_bottom,transparent_62%,black_78%)]"
             />

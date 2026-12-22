@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { Bitcoin } from "lucide-react";
 
-import goldBars from "@/assets/gold-bars.png.asset.json";
-import silverBars from "@/assets/silver-bars.png.asset.json";
+import goldBars from "@/assets/gold-bars.png";
+import silverBars from "@/assets/silver-bars.png";
 import type { IconKind } from "@/lib/market-data";
 import { cn } from "@/lib/utils";
 
@@ -175,8 +175,8 @@ export function InstrumentIcon({ kind, className }: { kind: IconKind; className?
       {kind === "de" && <DeFlag />}
       {kind === "btc" && <BtcCoin />}
       {kind === "eth" && <EthCoin />}
-      {kind === "gold" && <Bars src={goldBars.url} label="Gold" />}
-      {kind === "silver" && <Bars src={silverBars.url} label="Silver" />}
+      {kind === "gold" && <Bars src={goldBars} label="Gold" />}
+      {kind === "silver" && <Bars src={silverBars} label="Silver" />}
     </span>
   );
 }

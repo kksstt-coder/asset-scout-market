@@ -1,7 +1,13 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 
 import { MarketScreen } from "@/components/market/MarketScreen";
-import { parseCategory, parseSort } from "@/lib/market-data";
+import { parseCategory, parseSort, type QuoteMap } from "@/lib/market-data";
+import { getQuotes } from "@/lib/quotes.functions";
+
+const REFRESH_MS = 5000;
+const NO_QUOTES: QuoteMap = {};
 
 interface MarketSearch {
   q?: string;
@@ -36,18 +42,44 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  // A failed first load still renders the screen; the browser keeps retrying.
+  loader: async (): Promise<QuoteMap> => {
+    try {
+      return await getQuotes();
+    } catch {
+      return NO_QUOTES;
+    }
+  },
+  staleTime: 60_000,
+  errorComponent: () => <MarketScreen category="all" query="" sort={undefined} quotes={NO_QUOTES} onQueryChange={() => {}} />,
+  notFoundComponent: () => <MarketScreen category="all" query="" sort={undefined} quotes={NO_QUOTES} onQueryChange={() => {}} />,
   component: Index,
 });
 
 function Index() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const initialQuotes = Route.useLoaderData();
+  const fetchQuotes = useServerFn(getQuotes);
+  const { data: quotes } = useQuery({
+    queryKey: ["quotes"],
+    queryFn: async () => {
+      const next = await fetchQuotes();
+      // An empty answer means the feed is down: keep showing the last prices.
+      if (Object.keys(next).length === 0) throw new Error("No quotes");
+      return next;
+    },
+    initialData: initialQuotes,
+    refetchInterval: REFRESH_MS,
+    retry: false,
+  });
 
   return (
     <MarketScreen
       category={parseCategory(search.cat)}
       query={search.q ?? ""}
       sort={parseSort(search.sort)}
+      quotes={quotes}
       onQueryChange={(value) => {
         void navigate({
           to: ".",
