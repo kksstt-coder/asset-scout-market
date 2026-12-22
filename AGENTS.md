@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The market screen is laid out on an 851-unit-wide artboard: inside it `--spacing` is one artboard unit (`100cqw / 851`), so sizes use spacing utilities plus `fs-*` / `rad-*` from `src/styles.css`, never px or rem. Why: the screen must keep the reference mockup's proportions on every phone width.
+- Quote data, filtering and sorting live in `src/lib/market-data.ts`; category, search text and sort order live in the URL search of `/`. Why: one source for the list and shareable state.

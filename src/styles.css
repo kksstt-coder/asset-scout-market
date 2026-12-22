@@ -72,78 +72,88 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-info: var(--info);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-soft: var(--soft);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Single dark "deep navy + gold" trading theme. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --radius: 0.625rem;
+  --background: oklch(0.244 0.136 263.8);
+  --foreground: oklch(0.985 0.005 260);
+  --card: oklch(0.19 0.1 266);
+  --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: oklch(0.84 0.165 86);
+  --primary-foreground: oklch(0.17 0.07 266);
+  --secondary: oklch(0.25 0.12 266);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.22 0.1 266);
+  --muted-foreground: oklch(0.8 0.065 266);
+  --accent: oklch(0.3 0.14 266);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: var(--foreground);
+  --border: oklch(0.55 0.2 264 / 45%);
+  --input: oklch(0.55 0.2 264 / 45%);
+  --ring: oklch(0.7 0.17 258);
+  --chart-1: oklch(0.68 0.19 258);
+  --chart-2: oklch(0.84 0.165 86);
+  --chart-3: oklch(0.7 0.19 150);
+  --chart-4: oklch(0.6 0.22 25);
+  --chart-5: oklch(0.8 0.065 266);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* Brand tokens */
+  --gold: oklch(0.84 0.165 86);
+  --gold-foreground: oklch(0.17 0.07 266);
+  --info: oklch(0.7 0.17 256);
+  --up: oklch(0.62 0.17 148);
+  --down: oklch(0.52 0.2 24);
+  --soft: oklch(0.8 0.09 264);
+
+  --gradient-gold: linear-gradient(
+    180deg,
+    oklch(0.93 0.14 95) 0%,
+    oklch(0.84 0.17 86) 45%,
+    oklch(0.72 0.16 72) 100%
+  );
+  --gradient-up: linear-gradient(
+    180deg,
+    oklch(0.66 0.17 148) 0%,
+    oklch(0.5 0.14 150) 55%,
+    oklch(0.4 0.11 152) 100%
+  );
+  --gradient-down: linear-gradient(
+    180deg,
+    oklch(0.58 0.21 24) 0%,
+    oklch(0.45 0.18 24) 55%,
+    oklch(0.36 0.14 24) 100%
+  );
+  --gradient-panel: linear-gradient(
+    180deg,
+    oklch(0.24 0.13 266 / 78%) 0%,
+    oklch(0.15 0.09 266 / 86%) 100%
+  );
+  --gradient-header: linear-gradient(
+    180deg,
+    oklch(0.36 0.17 264 / 92%) 0%,
+    oklch(0.26 0.14 265 / 92%) 100%
+  );
 }
 
 @layer base {
@@ -154,5 +164,82 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+/*
+ * The market screen is drawn on an 851-unit-wide artboard: inside it --spacing is one
+ * artboard unit, so spacing utilities (h-74, px-26) and the two below take artboard units.
+ */
+@utility fs-* {
+  font-size: calc(var(--spacing) * --value(integer));
+}
+
+@utility rad-* {
+  border-radius: calc(var(--spacing) * --value(integer));
+}
+
+@utility glass-panel {
+  background: var(--gradient-panel);
+  border: calc(var(--spacing) * 2) solid oklch(0.6 0.2 262 / 55%);
+  box-shadow:
+    inset 0 calc(var(--spacing) * 2) calc(var(--spacing) * 10) oklch(0.75 0.16 258 / 22%),
+    inset 0 calc(var(--spacing) * -10) calc(var(--spacing) * 24) oklch(0.5 0.24 264 / 28%),
+    0 0 calc(var(--spacing) * 14) oklch(0.55 0.24 262 / 35%);
+  backdrop-filter: blur(calc(var(--spacing) * 10));
+}
+
+@utility header-panel {
+  background: var(--gradient-header);
+  border: calc(var(--spacing) * 2) solid oklch(0.62 0.19 262 / 50%);
+  box-shadow: inset 0 calc(var(--spacing) * 2) calc(var(--spacing) * 8) oklch(0.8 0.12 258 / 25%);
+}
+
+@utility chip-gold {
+  background: var(--gradient-gold);
+  color: var(--gold-foreground);
+  border: calc(var(--spacing) * 2) solid oklch(0.95 0.12 96);
+  box-shadow:
+    inset 0 calc(var(--spacing) * 3) calc(var(--spacing) * 6) oklch(1 0 0 / 55%),
+    0 0 calc(var(--spacing) * 22) oklch(0.84 0.17 86 / 65%);
+}
+
+@utility badge-up {
+  background: var(--gradient-up);
+  border: calc(var(--spacing) * 2) solid oklch(0.75 0.19 148 / 80%);
+  box-shadow:
+    inset 0 calc(var(--spacing) * 2) calc(var(--spacing) * 6) oklch(0.9 0.15 148 / 45%),
+    0 0 calc(var(--spacing) * 16) oklch(0.65 0.2 148 / 55%);
+}
+
+@utility badge-down {
+  background: var(--gradient-down);
+  border: calc(var(--spacing) * 2) solid oklch(0.66 0.22 24 / 85%);
+  box-shadow:
+    inset 0 calc(var(--spacing) * 2) calc(var(--spacing) * 6) oklch(0.85 0.14 24 / 40%),
+    0 0 calc(var(--spacing) * 16) oklch(0.6 0.23 24 / 55%);
+}
+
+@utility overview-panel {
+  border: calc(var(--spacing) * 3) solid transparent;
+  background:
+    linear-gradient(180deg, oklch(0.2 0.11 266 / 96%), oklch(0.13 0.08 266 / 97%)) padding-box,
+    linear-gradient(
+        115deg,
+        oklch(0.88 0.16 88) 0%,
+        oklch(0.7 0.17 80) 14%,
+        oklch(0.55 0.22 262) 38%,
+        oklch(0.6 0.2 260) 70%,
+        oklch(0.78 0.17 84) 100%
+      )
+      border-box;
+  box-shadow:
+    0 0 calc(var(--spacing) * 26) oklch(0.55 0.24 262 / 45%),
+    inset 0 0 calc(var(--spacing) * 30) oklch(0.5 0.24 264 / 30%);
+}
+
+@utility glow-line {
+  filter: drop-shadow(0 0 calc(var(--spacing) * 5) currentColor);
 }
