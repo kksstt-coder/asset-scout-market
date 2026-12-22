@@ -9,61 +9,26 @@ export interface Instrument {
   name: string;
   category: InstrumentCategory;
   icon: IconKind;
-  /** Decimals shown in the price. */
-  decimals: number;
-  /** Whether the price shows thousands separators. */
-  grouped: boolean;
+  price: string;
+  /** Daily change in percent. */
+  change: number;
   /** Colour of the mini chart. */
   tone: "blue" | "gold";
 }
 
-/** A live quote: last price and daily change in percent. */
-export interface Quote {
-  price: number;
-  change: number;
-}
-export type QuoteMap = Partial<Record<string, Quote>>;
-
-/** An instrument joined with its live quote; both are placeholders until a quote arrives. */
-export interface QuotedInstrument extends Instrument {
-  price: string;
-  change: number | null;
-}
-
+// Sample quotes shown on the market screen.
 export const INSTRUMENTS: readonly Instrument[] = [
-  { symbol: "EURUSD", name: "Euro vs US Dollar", category: "forex", icon: "eu", decimals: 5, grouped: false, tone: "blue" },
-  { symbol: "GBPUSD", name: "Great Britain Pound vs US Dollar", category: "forex", icon: "gb", decimals: 5, grouped: false, tone: "blue" },
-  { symbol: "USDJPY", name: "US Dollar vs Japanese Yen", category: "forex", icon: "us", decimals: 3, grouped: false, tone: "gold" },
-  { symbol: "XAUUSD", name: "Gold vs US Dollar", category: "metals", icon: "gold", decimals: 2, grouped: false, tone: "blue" },
-  { symbol: "XAGUSD", name: "Silver vs US Dollar", category: "metals", icon: "silver", decimals: 3, grouped: false, tone: "blue" },
-  { symbol: "BTCUSD", name: "Bitcoin vs US Dollar", category: "crypto", icon: "btc", decimals: 2, grouped: true, tone: "gold" },
-  { symbol: "ETHUSD", name: "Ethereum vs US Dollar", category: "crypto", icon: "eth", decimals: 2, grouped: true, tone: "blue" },
-  { symbol: "USDCAD", name: "US Dollar vs Canadian Dollar", category: "forex", icon: "us", decimals: 5, grouped: false, tone: "blue" },
-  { symbol: "US30", name: "Dow Jones Industrial Average", category: "indices", icon: "us", decimals: 2, grouped: true, tone: "blue" },
-  { symbol: "GER40", name: "Germany 40 Index", category: "indices", icon: "de", decimals: 2, grouped: true, tone: "gold" },
+  { symbol: "EURUSD", name: "Euro vs US Dollar", category: "forex", icon: "eu", price: "1.08652", change: 0.12, tone: "blue" },
+  { symbol: "GBPUSD", name: "Great Britain Pound vs US Dollar", category: "forex", icon: "gb", price: "1.27421", change: 0.18, tone: "blue" },
+  { symbol: "USDJPY", name: "US Dollar vs Japanese Yen", category: "forex", icon: "us", price: "149.320", change: -0.21, tone: "gold" },
+  { symbol: "XAUUSD", name: "Gold vs US Dollar", category: "metals", icon: "gold", price: "2643.75", change: 0.34, tone: "blue" },
+  { symbol: "XAGUSD", name: "Silver vs US Dollar", category: "metals", icon: "silver", price: "32.487", change: 0.27, tone: "blue" },
+  { symbol: "BTCUSD", name: "Bitcoin vs US Dollar", category: "crypto", icon: "btc", price: "67,432.15", change: 1.25, tone: "gold" },
+  { symbol: "ETHUSD", name: "Ethereum vs US Dollar", category: "crypto", icon: "eth", price: "3,248.67", change: 1.12, tone: "blue" },
+  { symbol: "USDCAD", name: "US Dollar vs Canadian Dollar", category: "forex", icon: "us", price: "1.37260", change: -0.16, tone: "blue" },
+  { symbol: "US30", name: "Dow Jones Industrial Average", category: "indices", icon: "us", price: "42,518.30", change: 0.41, tone: "blue" },
+  { symbol: "GER40", name: "Germany 40 Index", category: "indices", icon: "de", price: "19,254.80", change: -0.09, tone: "gold" },
 ];
-
-export const NO_VALUE = "—";
-
-/** Locale-independent, so the server and the browser print the same text. */
-export function formatPrice(value: number, decimals: number, grouped: boolean): string {
-  const fixed = value.toFixed(decimals);
-  if (!grouped) return fixed;
-  const [whole = "", fraction] = fixed.split(".");
-  const withCommas = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  return fraction === undefined ? withCommas : `${withCommas}.${fraction}`;
-}
-
-export function applyQuotes(list: readonly Instrument[], quotes: QuoteMap): QuotedInstrument[] {
-  return list.map((item) => {
-    const quote = quotes[item.symbol];
-    return {
-      ...item,
-      price: quote ? formatPrice(quote.price, item.decimals, item.grouped) : NO_VALUE,
-      change: quote ? quote.change : null,
-    };
-  });
-}
 
 export const MARKET_OVERVIEW = [
   { label: "Forex", count: 62, unit: "Pairs" },
@@ -80,10 +45,10 @@ export function parseSort(value: string | undefined): SortDirection | undefined 
   return value === "asc" || value === "desc" ? value : undefined;
 }
 
-export function selectInstruments<T extends { symbol: string; name: string; category: InstrumentCategory; change: number | null }>(
-  list: readonly T[],
+export function selectInstruments(
+  list: readonly Instrument[],
   opts: { category: Category; query: string; sort?: SortDirection | undefined },
-): T[] {
+): Instrument[] {
   const q = opts.query.trim().toLowerCase().replace(/[\s/]+/g, "");
   const out = list.filter((item) => {
     if (opts.category !== "all" && item.category !== opts.category) return false;
@@ -95,17 +60,12 @@ export function selectInstruments<T extends { symbol: string; name: string; cate
   });
   if (opts.sort) {
     const dir = opts.sort === "asc" ? 1 : -1;
-    // Symbols without a quote yet always go last.
-    out.sort((a, b) => {
-      if (a.change === null || b.change === null) return Number(a.change === null) - Number(b.change === null);
-      return (a.change - b.change) * dir;
-    });
+    out.sort((a, b) => (a.change - b.change) * dir);
   }
   return out;
 }
 
-export function formatChange(change: number | null): string {
-  if (change === null) return NO_VALUE;
+export function formatChange(change: number): string {
   return `${change >= 0 ? "+" : "-"}${Math.abs(change).toFixed(2)}%`;
 }
 
